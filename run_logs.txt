@@ -1,0 +1,73 @@
+=== VERIFIER 1 (python-flint Arb/Acb): python3 -B -O verify_c24a_arb.py ===
+=== Verifier 1 (python-flint Arb/Acb): Komlos Discrepancy C_24a ===
+Certificate: cert_c24a_deg12.json
+C_ub       : 683832318514839444340893749 / 100000000000000000000000000 = 6.83832318514839444340893749
+[PASS] Zero-Defect All-Dimension Dominance (E == 0): 12 cells, min POS/NEG ratio >= 1.5009355004876852035522460937500000000000000000000
+       V''_min >= [0.061416581711817639833320000000000000000000000000000 +/- 3.94e-52], V(3) = [0.27708749476258984391043000000000000000000000000000 +/- 6.71e-51], beta_V(0) = [0.8058584773596213087187894698935668784924535840625 +/- 5.66e-50]
+[PASS] h*_Gauss(w_V; C_ub) > 2 via direct 2D acb.integral:
+       Z_V      = [5.48942312801950848553907284811046237979773 +/- 6.93e-42]
+       h*_Gauss = [2.000000000000000000000000000061554921 +/- 2.47e-37]
+       margin   = [6.1554921e-29 +/- 2.47e-37] > 0
+--- Running 18 Negative Controls ---
+  [NC 01 REJECTED] NC01_sub_record_C: margin=[-1.150153e-27 +/- 5.38e-34]
+  [NC 02 REJECTED] NC02_tir_octic_fails_at_C_ub: margin=[-2.37274e-22 +/- 3.71e-28]
+  [NC 03 REJECTED] NC03_ref_decic_fails_at_C_ub: margin=[-1.597189e-27 +/- 3.08e-34]
+  [NC 04 REJECTED] NC04_C_le_6: C <= 6
+  [NC 05 REJECTED] NC05_nonconvex_V: V''(s) not certified > 0 on [-3, 3]
+  [NC 06 REJECTED] NC06_V3_gt_half_pi: V(3) > pi/2
+  [NC 07 REJECTED] NC07_beta0_ge_pi_over_3: beta_V(0) >= pi/3
+  [NC 08 REJECTED] NC08_zero_defect_cell_fail: Cell 0 failed POS > NEG: 
+  [NC 09 REJECTED] NC09_sign_flip_c3: margin=[-1.818533732e-11 +/- 2.43e-21]
+  [NC 10 REJECTED] NC10_truncated_c6_zero: margin=[-3.13618407540e-22 +/- 3.67e-34]
+  [NC 11 REJECTED] NC11_float_in_json: ValueError: Strict JSON parse error: Floating-point literal rejected in strict JSON: 6.838
+  [NC 12 REJECTED] NC12_duplicate_key_json: ValueError: Strict JSON parse error: Duplicate JSON key rejected: a
+  [NC 13 REJECTED] NC13_zero_denominator: RuntimeError: Invalid exact rational pair for bad: [1, 0]
+  [NC 14 REJECTED] NC14_trailing_garbage_json: ValueError: Strict JSON parse error: Extra data: line 1 column 10 (char 9)
+  [NC 15 REJECTED] NC15_malformed_unicode_escape: ValueError: Strict JSON parse error: Invalid \uXXXX escape: line 1 column 9 (char 8)
+  [NC 16 REJECTED] NC16_bool_schema_version: RuntimeError: schema_version must be integer 1
+  [NC 17 REJECTED] NC17_mismatched_decimal_str: RuntimeError: C_ub_decimal does not match exact rational C_ub
+  [NC 18 REJECTED] NC18_unpaired_surrogate_json: ValueError: Strict JSON parse error: Unpaired UTF-16 surrogate code point rejected: U+D800
+[PASS] Negative controls rejected: 18/18
+ALL CHECKS PASSED in 70.51s
+
+=== VERIFIER 2 (Pure-Python Stdlib Integer Intervals): python3 -B -O -I -S verify_c24a_intiv.py ===
+=== Verifier 2 (Clean-Room Pure-Python Stdlib Integer Intervals): C_24a ===
+Scale      : S = 10^55 (zero floats, zero external imports)
+C_ub       : 683832318514839444340893749 / 100000000000000000000000000 = 6.83832318514839444340893749
+[PASS] Zero-Defect All-Dimension Dominance (E == 0): 12 cells, min POS/NEG >= 1.3562
+       V''_min >= 0.061416581711, V(3) in [0.277087494762, 0.277087494763], beta_V(0) in [0.805858477359, 0.805858477360]
+[PASS] h*_Gauss(w_V; C_ub) > 2 via Order-10 Taylor-Moment Expansion + Midpoint Jets:
+       Z_V       in [5.4894231280195084855390728481104623, 5.4894231280195084855390728481104624]
+       h*_Gauss  in [2.0000000000000000000000000000483870, 2.0000000000000000000000000000747226]
+       rem_ub    <= 0.000000000000000000000000000000000954
+       margin_lo >= 0.0000000000000000000000000000483870 > 0
+--- Running 18 Negative Controls ---
+  [NC 01 REJECTED] NC01_sub_record_C: margin_hi=-0.00000000000000000000000000103161
+  [NC 02 REJECTED] NC02_tir_octic_fails_at_C_ub: margin_hi=-0.000000000000000000000228
+  [NC 03 REJECTED] NC03_ref_decic_fails_at_C_ub: margin_hi=-0.00000000000000000000000000147876
+  [NC 04 REJECTED] NC04_C_le_6: C <= 6
+  [NC 05 REJECTED] NC05_nonconvex_V: V''(s) not certified > 0 on [-3, 3]
+  [NC 06 REJECTED] NC06_V3_gt_half_pi: V(3) > pi/2
+  [NC 07 REJECTED] NC07_beta0_ge_pi_over_3: beta_V(0) >= pi/3
+  [NC 08 REJECTED] NC08_zero_defect_cell_fail: Cell 0 failed POS > NEG
+  [NC 09 REJECTED] NC09_sign_flip_c3: margin_hi=-0.0000000000181831
+  [NC 10 REJECTED] NC10_truncated_c6_zero: margin_hi=-0.000000000000000000000304692750
+  [NC 11 REJECTED] NC11_float_in_json: ValueError raised on float
+  [NC 12 REJECTED] NC12_duplicate_key_json: ValueError raised on duplicate key
+  [NC 13 REJECTED] NC13_zero_denominator: RuntimeError raised on den=0
+  [NC 14 REJECTED] NC14_trailing_garbage_json: ValueError raised on trailing tokens
+  [NC 15 REJECTED] NC15_malformed_unicode_escape: ValueError raised on non-hex \u escape
+  [NC 16 REJECTED] NC16_bool_schema_version: RuntimeError raised on bool schema_version
+  [NC 17 REJECTED] NC17_mismatched_decimal_str: RuntimeError raised on mismatched C_ub_decimal
+  [NC 18 REJECTED] NC18_unpaired_surrogate_json: ValueError raised on unpaired surrogate
+[PASS] Negative controls rejected: 18/18
+ALL CHECKS PASSED
+
+=== SHA-256 CHECKSUMS ===
+40d1a6a2a706ba7f707a32e896e537803307be788cb130cbc5b8098c28e69c51  cert_c24a_deg12.json
+115debbac9957a67841768d25127517e37b2ce2d868ec7c2b3d0e2430f83578f  generate_c24a_cert.py
+62dc1cfaa2fb4df31c8cec48f515bd7c865a5bc38be394702964db9028a078da  verify_c24a_arb.py
+ca4079d827a2b984efd214e3167f9639b10ff2dca6b19465e89e985023c65258  verify_c24a_intiv.py
+f699abd76b5146626e8462f94b6adeee7aafeb06c02ad241e49e0d53a05544cc  PROOF.md
+b2b3c5aaaa6dc9d5e3a6674a89e499139d8e6756a3c60751086d196c73a599ad  README.md
+a74405bad34f86d383490e2ed7ffa7e2d47a94ec8c4c994c1f90e3c251604d83  LICENSE
